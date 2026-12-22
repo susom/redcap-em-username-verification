@@ -26,7 +26,7 @@ class WebServiceVerifier {
         // Build username into query
         $querystring = parse_url($base_url, PHP_URL_QUERY);
 
-        $url = $base_url . (empty($querystring) ? "?" : "&") . "username=" . htmlentities($username);
+        $url = $base_url . (empty($querystring) ? "?" : "&") . "username=" . rawurlencode((string)$username);
         $this->module->emDebug("Final Url: " . $url);
 
         $json = http_get($url);
